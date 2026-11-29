@@ -1,0 +1,104 @@
+
+CodeRoom Studio Локально
+⚡ 🎨
+
+
+Мои проекты
++ Новый
+Переименовать Удалить
+
+
+Файлы и дерево проекта
++ Папка + Файл Загрузить
+
+Развернуть Свернуть
+
+📁 Корень проекта
+
+
+Экспорт проекта в .HTM на устройство
+Сохраняет все папки, пути и файлы текущего проекта в автономный файл .htm напрямую в память устройства (без отправки в сторонние сервисы).
+Скачать .HTM Выбрать папку (.HTM) Копировать .HTM
+
+
+Файл не выбран
+Сохранить Очистить Копировать Удалить
+
+
+Живое превью проекта
+Обновить Во весь экран
+✕ Выйти
+
+
+Отправка партнёру и просмотр
+Отправить партнёру
+Рабочий код каждого участника изолирован. При отправке партнёр получает только готовый просмотр без доступа к исходному коду и может оставить отзыв.
+Пока нет присланной сборки в текущей комнате. Нажмите «Отправить партнёру», чтобы передать результат.
+
+
+Перезагрузить Во весь экран
+✕ Выйти
+Оставить отзыв по присланному проекту
+Отправить отзыв
+
+
+Мои отзывы
+
+
+Сборка APK через GitHub Actions
+
+Название приложения
+Package ID
+GitHub Username
+Репозиторий
+GitHub Personal Access Token (workflow scope)
+Обновить build-apk.yml Скачать build-apk.yml Запустить сборку APK
+Содержимое .github/workflows/build-apk.yml
+Пользователь 1 • Комната: не выбрана Настроить ⚡
+📁Файлы 💻Код 👁️Превью 🤝Партнёр 📦APK
+
+
+
+⚡ Пользователь и комната
+✕
+Выберите профиль участника
+Пользователь 1 Пользователь 2
+Режим комнаты
+Создать комнату Войти по ключу
+Ключ созданной комнаты
+Новый ключ
+Введите ключ комнаты от создателя
+Firebase Realtime Database URL (опционально)
+Отмена Применить
+
+
+
+🎨 Темы и оформление
+✕
+Готовые тёмные и градиентные темы
+Midnight Obsidian Emerald Aurora Sunset
+
+Акцентный цвет 1
+Акцентный цвет 2
+Скорость перелива градиента (14s)
+Включить анимацию переливающегося градиента
+Готово
+
+
+
+Новая папка
+✕
+Например: css, js, img, audio, video, fonts
+css js img audio video fonts
+Расположение
+Отмена Готово
+
+
+
+Новый файл
+✕
+Расположение: В корне проекта
+index.html style.css app.js data.json
+Папка размещения
+Отмена Готово
+\n\n` }, { id: `pidfilecss`,name:"style.css",folderId:`{pid}_f_css`, content: `* { box-sizing: border-box; }\nbody {\n margin: 0;\n padding: 16px;\n min-height: 100vh;\n display: grid;\n place-items: center;\n font-family: system-ui, sans-serif;\n background: #0f172a;\n color: #f8fafc;\n}\n.box {\n width: 100%;\n max-width: 420px;\n padding: 20px;\n border-radius: 14px;\n background: #1e293b;\n text-align: center;\n overflow-wrap: anywhere;\n}\nh1 { font-size: clamp(1.3rem, 5vw, 1.9rem); margin-top: 0; }\nbutton {\n padding: 10px 18px;\n border: 0;\n border-radius: 8px;\n background: #38bdf8;\n color: #061018;\n font-weight: 700;\n cursor: pointer;\n}` }, { id: `pidfilejs`,name:"app.js",folderId:`{pid}_f_js`, content: `let count = 0;\nconst btn = document.getElementById("demoBtn");\nconst out = document.getElementById("counterOut");\nif (btn && out) {\n btn.addEventListener("click", () => {\n count += 1;\n out.textContent = "Нажатий: " + count;\n });\n}` } ] }; } function defaultState() { const starter = createStarterProject("Стартовый проект"); return { session: { user: "Пользователь 1", roomKey: generateRoomKey(), firebaseUrl: "", hasConfiguredRoom: false }, theme: { preset: "midnight", accent: "#38bdf8", accent2: "#818cf8", gradSpeed: 14, gradEnabled: true }, projects: [starter], activeProjectId: starter.id, activeFileId: starter.files[0].id, searchQuery: "", selectedFolderId: null, partnerSubmissions: {}, reviews: [], apkConfig: { appName: "CodeRoomApp", packageId: "com.coderoom.mobileapp", ghUsername: "", ghRepo: "", ghToken: "" } }; } function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return defaultState(); const parsed = JSON.parse(raw); const base = defaultState(); const merged = { ...base, ...parsed, session: { ...base.session, ...(parsed.session || {}) }, theme: { ...base.theme, ...(parsed.theme || {}) }, apkConfig: { ...base.apkConfig, ...(parsed.apkConfig || {}) }, projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : base.projects, reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [], partnerSubmissions: parsed.partnerSubmissions && typeof parsed.partnerSubmissions === "object" ? parsed.partnerSubmissions : {} }; if (!merged.projects.some(p => p.id === merged.activeProjectId)) { merged.activeProjectId = merged.projects[0].id; } return merged; } catch (err) { console.error("Ошибка чтения состояния:", err); return defaultState(); } } let state = loadState(); let isDirty = false; let activeModalId = null; let lastFocusedElement = null; const els = { headerTitle: document.getElementById("headerTitle"), syncStatusPill: document.getElementById("syncStatusPill"), openRoomBtn: document.getElementById("openRoomBtn"), openThemeBtn: document.getElementById("openThemeBtn"), mainArea: document.getElementById("mainArea"), projectSelect: document.getElementById("projectSelect"), createProjectBtn: document.getElementById("createProjectBtn"), renameProjectBtn: document.getElementById("renameProjectBtn"), deleteProjectBtn: document.getElementById("deleteProjectBtn"), openNewFolderBtn: document.getElementById("openNewFolderBtn"), openNewFileBtn: document.getElementById("openNewFileBtn"), uploadFilesBtn: document.getElementById("uploadFilesBtn"), fileUploadInput: document.getElementById("fileUploadInput"), fileSearchInput: document.getElementById("fileSearchInput"), expandAllBtn: document.getElementById("expandAllBtn"), collapseAllBtn: document.getElementById("collapseAllBtn"), treeRootLabel: document.getElementById("treeRootLabel"), treeStats: document.getElementById("treeStats"), fileTreeContainer: document.getElementById("fileTreeContainer"), exportHtmDownloadBtn: document.getElementById("exportHtmDownloadBtn"), exportHtmPickerBtn: document.getElementById("exportHtmPickerBtn"), exportHtmCopyBtn: document.getElementById("exportHtmCopyBtn"), editorFilePath: document.getElementById("editorFilePath"), editorDirtyBadge: document.getElementById("editorDirtyBadge"), saveCodeBtn: document.getElementById("saveCodeBtn"), clearCodeBtn: document.getElementById("clearCodeBtn"), copyCodeBtn: document.getElementById("copyCodeBtn"), deleteActiveFileBtn: document.getElementById("deleteActiveFileBtn"), codeEditorTextarea: document.getElementById("codeEditorTextarea"), refreshPreviewBtn: document.getElementById("refreshPreviewBtn"), fullscreenPreviewBtn: document.getElementById("fullscreenPreviewBtn"), exitFullscreenPreviewBtn: document.getElementById("exitFullscreenPreviewBtn"), previewErrorBox: document.getElementById("previewErrorBox"), previewStage: document.getElementById("previewStage"), previewIframe: document.getElementById("previewIframe"), sendToPartnerBtn: document.getElementById("sendToPartnerBtn"), partnerEmptyState: document.getElementById("partnerEmptyState"), partnerViewContainer: document.getElementById("partnerViewContainer"), partnerBuildMeta: document.getElementById("partnerBuildMeta"), reloadPartnerBtn: document.getElementById("reloadPartnerBtn"), fullscreenPartnerBtn: document.getElementById("fullscreenPartnerBtn"), exitFullscreenPartnerBtn: document.getElementById("exitFullscreenPartnerBtn"), partnerStage: document.getElementById("partnerStage"), partnerIframe: document.getElementById("partnerIframe"), partnerReviewInput: document.getElementById("partnerReviewInput"), submitReviewBtn: document.getElementById("submitReviewBtn"), myReviewsList: document.getElementById("myReviewsList"), reviewsCountBadge: document.getElementById("reviewsCountBadge"), apkAppName: document.getElementById("apkAppName"), apkPackageId: document.getElementById("apkPackageId"), ghUsername: document.getElementById("ghUsername"), ghRepo: document.getElementById("ghRepo"), ghToken: document.getElementById("ghToken"), generateWorkflowBtn: document.getElementById("generateWorkflowBtn"), downloadWorkflowBtn: document.getElementById("downloadWorkflowBtn"), triggerApkBuildBtn: document.getElementById("triggerApkBuildBtn"), workflowPreviewArea: document.getElementById("workflowPreviewArea"), apkBuildLog: document.getElementById("apkBuildLog"), bottomRoomStrip: document.getElementById("bottomRoomStrip"), bottomUserRoomText: document.getElementById("bottomUserRoomText"), roomModal: document.getElementById("roomModal"), pickUser1Btn: document.getElementById("pickUser1Btn"), pickUser2Btn: document.getElementById("pickUser2Btn"), modeCreateRoomBtn: document.getElementById("modeCreateRoomBtn"), modeJoinRoomBtn: document.getElementById("modeJoinRoomBtn"), createRoomBox: document.getElementById("createRoomBox"), joinRoomBox: document.getElementById("joinRoomBox"), generatedRoomKeyInput: document.getElementById("generatedRoomKeyInput"), regenerateKeyBtn: document.getElementById("regenerateKeyBtn"), joinRoomKeyInput: document.getElementById("joinRoomKeyInput"), firebaseDbUrlInput: document.getElementById("firebaseDbUrlInput"), applyRoomSettingsBtn: document.getElementById("applyRoomSettingsBtn"), themeModal: document.getElementById("themeModal"), customAccentInput: document.getElementById("customAccentInput"), customAccent2Input: document.getElementById("customAccent2Input"), gradSpeedRange: document.getElementById("gradSpeedRange"), gradSpeedLabel: document.getElementById("gradSpeedLabel"), gradToggleCheckbox: document.getElementById("gradToggleCheckbox"), newFolderModal: document.getElementById("newFolderModal"), newFolderNameInput: document.getElementById("newFolderNameInput"), newFolderParentSelect: document.getElementById("newFolderParentSelect"), confirmNewFolderBtn: document.getElementById("confirmNewFolderBtn"), newFileModal: document.getElementById("newFileModal"), newFileNameInput: document.getElementById("newFileNameInput"), newFileFolderSelect: document.getElementById("newFileFolderSelect"), newFileLocationLabel: document.getElementById("newFileLocationLabel"), confirmNewFileBtn: document.getElementById("confirmNewFileBtn"), toastContainer: document.getElementById("toastContainer") }; function showToast(message) { const div = document.createElement("div"); div.className = "toast"; div.textContent = message; els.toastContainer.appendChild(div); setTimeout(() => { div.style.opacity = "0"; div.style.transition = "opacity 0.25s ease"; setTimeout(() => div.remove(), 260); }, 2400); } function persistState(broadcast = true) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (broadcast && channel) { channel.postMessage({ type: "STATE_SYNC", payload: state }); } if (broadcast && state.session.firebaseUrl && state.session.roomKey) { syncToFirebase().catch(() => {}); } } catch (err) { showToast("Не удалось сохранить в локальное хранилище"); } } async function syncToFirebase() { const baseUrl = state.session.firebaseUrl.trim().replace(/\/+/,"");constroom=encodeURIComponent(state.session.roomKey.trim());if(!baseUrl||!room)return;constsafePayload=updatedAt:Date.now(),by:state.session.user,submission:state.partnerSubmissions[state.session.roomKey]||null,reviews:state.reviews.filter(r=>r.roomKey===state.session.roomKey);constres=awaitfetch(`{baseUrl}/rooms/${room}/shared.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(safePayload) }); if (res.ok) { els.syncStatusPill.textContent = "Firebase OK"; els.syncStatusPill.classList.add("ok"); } } async function pullFromFirebase() { const baseUrl = state.session.firebaseUrl.trim().replace(/\/+$/, ""); const room = encodeURIComponent(state.session.roomKey.trim()); if (!baseUrl || !room) return; try { const res = await fetch(`baseUrl/rooms/{room}/shared.json`); if (!res.ok) return; const data = await res.json(); if (!data) return; if (data.submission) { state.partnerSubmissions[state.session.roomKey] = data.submission; } if (Array.isArray(data.reviews)) { const others = state.reviews.filter(r => r.roomKey !== state.session.roomKey); state.reviews = [...others, ...data.reviews]; } persistState(false); renderPartnerSection(); els.syncStatusPill.textContent = "Firebase Sync"; els.syncStatusPill.classList.add("ok"); } catch (_) {} } if (channel) { channel.onmessage = (ev) => { if (ev.data && ev.data.type === "STATE_SYNC" && ev.data.payload) { const incoming = ev.data.payload; state.partnerSubmissions = incoming.partnerSubmissions || state.partnerSubmissions; state.reviews = incoming.reviews || state.reviews; persistState(false); renderPartnerSection(); } }; } function getCurrentProject() { return state.projects.find(p => p.id === state.activeProjectId) || state.projects[0]; } function getFilePath(project, file) { const parts = []; let currFolderId = file.folderId; const guard = new Set(); while (currFolderId && !guard.has(currFolderId)) { guard.add(currFolderId); const folder = project.folders.find(f => f.id === currFolderId); if (!folder) break; parts.unshift(folder.name); currFolderId = folder.parentId; } parts.push(file.name); return parts.join("/"); } function getFolderPath(project, folderId) { const parts = []; let currId = folderId; const guard = new Set(); while (currId && !guard.has(currId)) { guard.add(currId); const folder = project.folders.find(f => f.id === currId); if (!folder) break; parts.unshift(folder.name); currId = folder.parentId; } return parts.join("/"); } function applyTheme() { const { preset, accent, accent2, gradSpeed, gradEnabled } = state.theme; document.body.setAttribute("data-theme", preset || "midnight"); document.body.style.setProperty("--accent", accent || "#38bdf8"); document.body.style.setProperty("--accent-2", accent2 || "#818cf8"); document.body.style.setProperty("--grad-speed", `gradSpeed||14s`);document.body.classList.toggle("gradient-animated",Boolean(gradEnabled));els.customAccentInput.value=accent||"#38bdf8";els.customAccent2Input.value=accent2||"#818cf8";els.gradSpeedRange.value=String(gradSpeed||14);els.gradSpeedLabel.textContent=`{gradSpeed || 14}s`; els.gradToggleCheckbox.checked = Boolean(gradEnabled); } function updateRoomUI() { const roomLabel = state.session.hasConfiguredRoom ? state.session.roomKey : "не выбрана"; els.bottomUserRoomText.textContent = `${state.session.user} • Комната: ${roomLabel}`; if (!state.session.firebaseUrl) { els.syncStatusPill.textContent = state.session.hasConfiguredRoom ? state.session.roomKey : "Локально"; els.syncStatusPill.classList.remove("ok"); } } function switchTab(tabName) { document.querySelectorAll(".nav-tab").forEach(btn => { const active = btn.dataset.tab === tabName; btn.classList.toggle("active", active); btn.setAttribute("aria-selected", String(active)); }); document.querySelectorAll(".view-panel").forEach(panel => { panel.classList.toggle("active", panel.id === `panel-${tabName}`); }); els.mainArea.scrollTop = 0; if (tabName === "preview") { buildPreview(); } else if (tabName === "partner") { renderPartnerSection(); } else if (tabName === "apk") { renderApkSection(); } } document.querySelectorAll(".nav-tab").forEach(btn => { btn.addEventListener("click", () => switchTab(btn.dataset.tab)); }); function getFocusable(container) { return Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')) .filter(el => !el.disabled && el.offsetParent !== null); } function openModal(modalId) { const modal = document.getElementById(modalId); if (!modal) return; lastFocusedElement = document.activeElement; modal.classList.add("open"); activeModalId = modalId; const focusables = getFocusable(modal); if (focusables.length) focusables[0].focus(); } function closeModal(modalId) { const targetId = modalId || activeModalId; if (!targetId) return; const modal = document.getElementById(targetId); if (modal) modal.classList.remove("open"); if (activeModalId === targetId) activeModalId = null; if (lastFocusedElement && typeof lastFocusedElement.focus === "function") { lastFocusedElement.focus(); } } document.querySelectorAll("[data-close-modal]").forEach(btn => { btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)); }); document.querySelectorAll(".modal-backdrop").forEach(backdrop => { backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); }); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (els.previewStage.classList.contains("fullscreen-mode")) { els.previewStage.classList.remove("fullscreen-mode"); return; } if (els.partnerStage.classList.contains("fullscreen-mode")) { els.partnerStage.classList.remove("fullscreen-mode"); return; } if (activeModalId) { e.preventDefault(); closeModal(activeModalId); } return; } if (e.key === "Tab" && activeModalId) { const modal = document.getElementById(activeModalId); const focusables = getFocusable(modal); if (!focusables.length) return; const first = focusables[0]; const last = focusables[focusables.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } }); let draftUser = state.session.user; let draftRoomMode = "create"; function syncRoomModalControls() { els.pickUser1Btn.classList.toggle("btn-primary", draftUser === "Пользователь 1"); els.pickUser2Btn.classList.toggle("btn-primary", draftUser === "Пользователь 2"); els.modeCreateRoomBtn.classList.toggle("btn-primary", draftRoomMode === "create"); els.modeJoinRoomBtn.classList.toggle("btn-primary", draftRoomMode === "join"); els.createRoomBox.style.display = draftRoomMode === "create" ? "block" : "none"; els.joinRoomBox.style.display = draftRoomMode === "join" ? "block" : "none"; } function openRoomModal() { draftUser = state.session.user; els.generatedRoomKeyInput.value = state.session.roomKey || generateRoomKey(); els.joinRoomKeyInput.value = state.session.roomKey || ""; els.firebaseDbUrlInput.value = state.session.firebaseUrl || ""; syncRoomModalControls(); openModal("roomModal"); } els.openRoomBtn.addEventListener("click", openRoomModal); els.bottomRoomStrip.addEventListener("click", openRoomModal); els.pickUser1Btn.addEventListener("click", () => { draftUser = "Пользователь 1"; syncRoomModalControls(); }); els.pickUser2Btn.addEventListener("click", () => { draftUser = "Пользователь 2"; syncRoomModalControls(); }); els.modeCreateRoomBtn.addEventListener("click", () => { draftRoomMode = "create"; if (!els.generatedRoomKeyInput.value) els.generatedRoomKeyInput.value = generateRoomKey(); syncRoomModalControls(); }); els.modeJoinRoomBtn.addEventListener("click", () => { draftRoomMode = "join"; syncRoomModalControls(); }); els.regenerateKeyBtn.addEventListener("click", () => { els.generatedRoomKeyInput.value = generateRoomKey(); }); els.applyRoomSettingsBtn.addEventListener("click", () => { const chosenKey = draftRoomMode === "create" ? els.generatedRoomKeyInput.value.trim() : els.joinRoomKeyInput.value.trim().toUpperCase(); if (!chosenKey) { showToast("Укажите ключ комнаты"); return; } state.session.user = draftUser; state.session.roomKey = chosenKey; state.session.firebaseUrl = els.firebaseDbUrlInput.value.trim(); state.session.hasConfiguredRoom = true; persistState(true); updateRoomUI(); renderPartnerSection(); closeModal("roomModal"); showToast(`Профиль: ${draftUser}, комната ${chosenKey}`); if (state.session.firebaseUrl) { pullFromFirebase(); } }); els.openThemeBtn.addEventListener("click", () => { applyTheme(); openModal("themeModal"); }); document.querySelectorAll("[data-theme-choice]").forEach(btn => { btn.addEventListener("click", () => { const preset = btn.dataset.themeChoice; const paletteMap = { midnight: ["#38bdf8", "#818cf8"], obsidian: ["#a78bfa", "#ec4899"], emerald: ["#34d399", "#2dd4bf"], aurora: ["#22d3ee", "#c084fc"], sunset: ["#fb7185", "#fbbf24"] }; state.theme.preset = preset; if (paletteMap[preset]) { state.theme.accent = paletteMap[preset][0]; state.theme.accent2 = paletteMap[preset][1]; } applyTheme(); persistState(false); }); }); els.customAccentInput.addEventListener("input", () => { state.theme.accent = els.customAccentInput.value; applyTheme(); persistState(false); }); els.customAccent2Input.addE
