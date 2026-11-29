@@ -26,10 +26,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Java 17 & Android SDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Capacitor & Android project
         run: |
           npm init -y
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           APP_NAME="${{ github.event.inputs.app_name || 'CodeRoom Studio' }}"
           PKG_ID="${{ github.event.inputs.package_id || 'com.coderoom.studio' }}"
           npx cap init "$APP_NAME" "$PKG_ID" --web-dir=www
@@ -66,4 +66,3 @@ jobs:
         with:
           name: coderoom-studio-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
