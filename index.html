@@ -1,104 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CodeRoom Studio — Проекты, Комнаты и APK</title>
+  <style>
+    :root {
+      --bg-base: #0b0f17;
+      --bg-elevated: #121826;
+      --bg-surface: #182134;
+      --bg-hover: #212d46;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-contrast: #061018;
+      --border: rgba(148, 163, 184, 0.16);
+      --danger: #f43f5e;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --grad-angle: 135deg;
+      --grad-speed: 14s;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-CodeRoom Studio Локально
-⚡ 🎨
+    [data-theme="obsidian"] {
+      --bg-base: #070709;
+      --bg-elevated: #0f1015;
+      --bg-surface: #161820;
+      --bg-hover: #202430;
+      --accent: #a78bfa;
+      --accent-2: #ec4899;
+      --accent-contrast: #0b0714;
+    }
 
+    [data-theme="emerald"] {
+      --bg-base: #06120f;
+      --bg-elevated: #0c1d18;
+      --bg-surface: #122922;
+      --bg-hover: #19382e;
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --accent-contrast: #04140f;
+    }
 
-Мои проекты
-+ Новый
-Переименовать Удалить
+    [data-theme="aurora"] {
+      --bg-base: #090d1a;
+      --bg-elevated: #11182c;
+      --bg-surface: #17213b;
+      --bg-hover: #213054;
+      --accent: #22d3ee;
+      --accent-2: #c084fc;
+      --accent-contrast: #051318;
+    }
 
+    [data-theme="sunset"] {
+      --bg-base: #14090d;
+      --bg-elevated: #210f16;
+      --bg-surface: #2e1520;
+      --bg-hover: #3e1d2b;
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --accent-contrast: #1a0509;
+    }
 
-Файлы и дерево проекта
-+ Папка + Файл Загрузить
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-Развернуть Свернуть
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-📁 Корень проекта
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
 
+    body.gradient-animated::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        var(--grad-angle),
+        color-mix(in srgb, var(--accent) 18%, transparent),
+        transparent 45%,
+        color-mix(in srgb, var(--accent-2) 18%, transparent)
+      );
+      background-size: 240% 240%;
+      animation: gradientShift var(--grad-speed) ease infinite;
+    }
 
-Экспорт проекта в .HTM на устройство
-Сохраняет все папки, пути и файлы текущего проекта в автономный файл .htm напрямую в память устройства (без отправки в сторонние сервисы).
-Скачать .HTM Выбрать папку (.HTM) Копировать .HTM
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      height: 100dvh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-Файл не выбран
-Сохранить Очистить Копировать Удалить
+    @media (max-width: 520px) {
+      .topbar {
+        padding-left: 52px;
+        padding-right: 10px;
+      }
+    }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+    }
 
-Живое превью проекта
-Обновить Во весь экран
-✕ Выйти
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
+    .sync-pill {
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex: 0 1 auto;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-Отправка партнёру и просмотр
-Отправить партнёру
-Рабочий код каждого участника изолирован. При отправке партнёр получает только готовый просмотр без доступа к исходному коду и может оставить отзыв.
-Пока нет присланной сборки в текущей комнате. Нажмите «Отправить партнёру», чтобы передать результат.
+    .sync-pill.ok {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
 
-Перезагрузить Во весь экран
-✕ Выйти
-Оставить отзыв по присланному проекту
-Отправить отзыв
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
 
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
 
-Мои отзывы
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
 
+    .main-area {
+      position: relative;
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px;
+    }
 
-Сборка APK через GitHub Actions
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 1080px;
+      min-width: 0;
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
 
-Название приложения
-Package ID
-GitHub Username
-Репозиторий
-GitHub Personal Access Token (workflow scope)
-Обновить build-apk.yml Скачать build-apk.yml Запустить сборку APK
-Содержимое .github/workflows/build-apk.yml
-Пользователь 1 • Комната: не выбрана Настроить ⚡
-📁Файлы 💻Код 👁️Превью 🤝Партнёр 📦APK
+    .view-panel.active {
+      display: flex;
+    }
 
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
 
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
 
-⚡ Пользователь и комната
-✕
-Выберите профиль участника
-Пользователь 1 Пользователь 2
-Режим комнаты
-Создать комнату Войти по ключу
-Ключ созданной комнаты
-Новый ключ
-Введите ключ комнаты от создателя
-Firebase Realtime Database URL (опционально)
-Отмена Применить
+    .card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
 
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    }
 
-🎨 Темы и оформление
-✕
-Готовые тёмные и градиентные темы
-Midnight Obsidian Emerald Aurora Sunset
+    .btn:active {
+      transform: scale(0.97);
+    }
 
-Акцентный цвет 1
-Акцентный цвет 2
-Скорость перелива градиента (14s)
-Включить анимацию переливающегося градиента
-Готово
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      border: none;
+    }
 
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
 
+    .btn-danger {
+      color: #fda4af;
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+    }
 
-Новая папка
-✕
-Например: css, js, img, audio, video, fonts
-css js img audio video fonts
-Расположение
-Отмена Готово
+    .btn-danger:hover {
+      background: color-mix(in srgb, var(--danger) 24%, transparent);
+    }
 
+    .btn-sm {
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
 
+    .input, .select, .textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
 
-Новый файл
-✕
-Расположение: В корне проекта
-index.html style.css app.js data.json
-Папка размещения
-Отмена Готово
-\n\n` }, { id: `pidfilecss`,name:"style.css",folderId:`{pid}_f_css`, content: `* { box-sizing: border-box; }\nbody {\n margin: 0;\n padding: 16px;\n min-height: 100vh;\n display: grid;\n place-items: center;\n font-family: system-ui, sans-serif;\n background: #0f172a;\n color: #f8fafc;\n}\n.box {\n width: 100%;\n max-width: 420px;\n padding: 20px;\n border-radius: 14px;\n background: #1e293b;\n text-align: center;\n overflow-wrap: anywhere;\n}\nh1 { font-size: clamp(1.3rem, 5vw, 1.9rem); margin-top: 0; }\nbutton {\n padding: 10px 18px;\n border: 0;\n border-radius: 8px;\n background: #38bdf8;\n color: #061018;\n font-weight: 700;\n cursor: pointer;\n}` }, { id: `pidfilejs`,name:"app.js",folderId:`{pid}_f_js`, content: `let count = 0;\nconst btn = document.getElementById("demoBtn");\nconst out = document.getElementById("counterOut");\nif (btn && out) {\n btn.addEventListener("click", () => {\n count += 1;\n out.textContent = "Нажатий: " + count;\n });\n}` } ] }; } function defaultState() { const starter = createStarterProject("Стартовый проект"); return { session: { user: "Пользователь 1", roomKey: generateRoomKey(), firebaseUrl: "", hasConfiguredRoom: false }, theme: { preset: "midnight", accent: "#38bdf8", accent2: "#818cf8", gradSpeed: 14, gradEnabled: true }, projects: [starter], activeProjectId: starter.id, activeFileId: starter.files[0].id, searchQuery: "", selectedFolderId: null, partnerSubmissions: {}, reviews: [], apkConfig: { appName: "CodeRoomApp", packageId: "com.coderoom.mobileapp", ghUsername: "", ghRepo: "", ghToken: "" } }; } function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return defaultState(); const parsed = JSON.parse(raw); const base = defaultState(); const merged = { ...base, ...parsed, session: { ...base.session, ...(parsed.session || {}) }, theme: { ...base.theme, ...(parsed.theme || {}) }, apkConfig: { ...base.apkConfig, ...(parsed.apkConfig || {}) }, projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : base.projects, reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [], partnerSubmissions: parsed.partnerSubmissions && typeof parsed.partnerSubmissions === "object" ? parsed.partnerSubmissions : {} }; if (!merged.projects.some(p => p.id === merged.activeProjectId)) { merged.activeProjectId = merged.projects[0].id; } return merged; } catch (err) { console.error("Ошибка чтения состояния:", err); return defaultState(); } } let state = loadState(); let isDirty = false; let activeModalId = null; let lastFocusedElement = null; const els = { headerTitle: document.getElementById("headerTitle"), syncStatusPill: document.getElementById("syncStatusPill"), openRoomBtn: document.getElementById("openRoomBtn"), openThemeBtn: document.getElementById("openThemeBtn"), mainArea: document.getElementById("mainArea"), projectSelect: document.getElementById("projectSelect"), createProjectBtn: document.getElementById("createProjectBtn"), renameProjectBtn: document.getElementById("renameProjectBtn"), deleteProjectBtn: document.getElementById("deleteProjectBtn"), openNewFolderBtn: document.getElementById("openNewFolderBtn"), openNewFileBtn: document.getElementById("openNewFileBtn"), uploadFilesBtn: document.getElementById("uploadFilesBtn"), fileUploadInput: document.getElementById("fileUploadInput"), fileSearchInput: document.getElementById("fileSearchInput"), expandAllBtn: document.getElementById("expandAllBtn"), collapseAllBtn: document.getElementById("collapseAllBtn"), treeRootLabel: document.getElementById("treeRootLabel"), treeStats: document.getElementById("treeStats"), fileTreeContainer: document.getElementById("fileTreeContainer"), exportHtmDownloadBtn: document.getElementById("exportHtmDownloadBtn"), exportHtmPickerBtn: document.getElementById("exportHtmPickerBtn"), exportHtmCopyBtn: document.getElementById("exportHtmCopyBtn"), editorFilePath: document.getElementById("editorFilePath"), editorDirtyBadge: document.getElementById("editorDirtyBadge"), saveCodeBtn: document.getElementById("saveCodeBtn"), clearCodeBtn: document.getElementById("clearCodeBtn"), copyCodeBtn: document.getElementById("copyCodeBtn"), deleteActiveFileBtn: document.getElementById("deleteActiveFileBtn"), codeEditorTextarea: document.getElementById("codeEditorTextarea"), refreshPreviewBtn: document.getElementById("refreshPreviewBtn"), fullscreenPreviewBtn: document.getElementById("fullscreenPreviewBtn"), exitFullscreenPreviewBtn: document.getElementById("exitFullscreenPreviewBtn"), previewErrorBox: document.getElementById("previewErrorBox"), previewStage: document.getElementById("previewStage"), previewIframe: document.getElementById("previewIframe"), sendToPartnerBtn: document.getElementById("sendToPartnerBtn"), partnerEmptyState: document.getElementById("partnerEmptyState"), partnerViewContainer: document.getElementById("partnerViewContainer"), partnerBuildMeta: document.getElementById("partnerBuildMeta"), reloadPartnerBtn: document.getElementById("reloadPartnerBtn"), fullscreenPartnerBtn: document.getElementById("fullscreenPartnerBtn"), exitFullscreenPartnerBtn: document.getElementById("exitFullscreenPartnerBtn"), partnerStage: document.getElementById("partnerStage"), partnerIframe: document.getElementById("partnerIframe"), partnerReviewInput: document.getElementById("partnerReviewInput"), submitReviewBtn: document.getElementById("submitReviewBtn"), myReviewsList: document.getElementById("myReviewsList"), reviewsCountBadge: document.getElementById("reviewsCountBadge"), apkAppName: document.getElementById("apkAppName"), apkPackageId: document.getElementById("apkPackageId"), ghUsername: document.getElementById("ghUsername"), ghRepo: document.getElementById("ghRepo"), ghToken: document.getElementById("ghToken"), generateWorkflowBtn: document.getElementById("generateWorkflowBtn"), downloadWorkflowBtn: document.getElementById("downloadWorkflowBtn"), triggerApkBuildBtn: document.getElementById("triggerApkBuildBtn"), workflowPreviewArea: document.getElementById("workflowPreviewArea"), apkBuildLog: document.getElementById("apkBuildLog"), bottomRoomStrip: document.getElementById("bottomRoomStrip"), bottomUserRoomText: document.getElementById("bottomUserRoomText"), roomModal: document.getElementById("roomModal"), pickUser1Btn: document.getElementById("pickUser1Btn"), pickUser2Btn: document.getElementById("pickUser2Btn"), modeCreateRoomBtn: document.getElementById("modeCreateRoomBtn"), modeJoinRoomBtn: document.getElementById("modeJoinRoomBtn"), createRoomBox: document.getElementById("createRoomBox"), joinRoomBox: document.getElementById("joinRoomBox"), generatedRoomKeyInput: document.getElementById("generatedRoomKeyInput"), regenerateKeyBtn: document.getElementById("regenerateKeyBtn"), joinRoomKeyInput: document.getElementById("joinRoomKeyInput"), firebaseDbUrlInput: document.getElementById("firebaseDbUrlInput"), applyRoomSettingsBtn: document.getElementById("applyRoomSettingsBtn"), themeModal: document.getElementById("themeModal"), customAccentInput: document.getElementById("customAccentInput"), customAccent2Input: document.getElementById("customAccent2Input"), gradSpeedRange: document.getElementById("gradSpeedRange"), gradSpeedLabel: document.getElementById("gradSpeedLabel"), gradToggleCheckbox: document.getElementById("gradToggleCheckbox"), newFolderModal: document.getElementById("newFolderModal"), newFolderNameInput: document.getElementById("newFolderNameInput"), newFolderParentSelect: document.getElementById("newFolderParentSelect"), confirmNewFolderBtn: document.getElementById("confirmNewFolderBtn"), newFileModal: document.getElementById("newFileModal"), newFileNameInput: document.getElementById("newFileNameInput"), newFileFolderSelect: document.getElementById("newFileFolderSelect"), newFileLocationLabel: document.getElementById("newFileLocationLabel"), confirmNewFileBtn: document.getElementById("confirmNewFileBtn"), toastContainer: document.getElementById("toastContainer") }; function showToast(message) { const div = document.createElement("div"); div.className = "toast"; div.textContent = message; els.toastContainer.appendChild(div); setTimeout(() => { div.style.opacity = "0"; div.style.transition = "opacity 0.25s ease"; setTimeout(() => div.remove(), 260); }, 2400); } function persistState(broadcast = true) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (broadcast && channel) { channel.postMessage({ type: "STATE_SYNC", payload: state }); } if (broadcast && state.session.firebaseUrl && state.session.roomKey) { syncToFirebase().catch(() => {}); } } catch (err) { showToast("Не удалось сохранить в локальное хранилище"); } } async function syncToFirebase() { const baseUrl = state.session.firebaseUrl.trim().replace(/\/+/,"");constroom=encodeURIComponent(state.session.roomKey.trim());if(!baseUrl||!room)return;constsafePayload=updatedAt:Date.now(),by:state.session.user,submission:state.partnerSubmissions[state.session.roomKey]||null,reviews:state.reviews.filter(r=>r.roomKey===state.session.roomKey);constres=awaitfetch(`{baseUrl}/rooms/${room}/shared.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(safePayload) }); if (res.ok) { els.syncStatusPill.textContent = "Firebase OK"; els.syncStatusPill.classList.add("ok"); } } async function pullFromFirebase() { const baseUrl = state.session.firebaseUrl.trim().replace(/\/+$/, ""); const room = encodeURIComponent(state.session.roomKey.trim()); if (!baseUrl || !room) return; try { const res = await fetch(`baseUrl/rooms/{room}/shared.json`); if (!res.ok) return; const data = await res.json(); if (!data) return; if (data.submission) { state.partnerSubmissions[state.session.roomKey] = data.submission; } if (Array.isArray(data.reviews)) { const others = state.reviews.filter(r => r.roomKey !== state.session.roomKey); state.reviews = [...others, ...data.reviews]; } persistState(false); renderPartnerSection(); els.syncStatusPill.textContent = "Firebase Sync"; els.syncStatusPill.classList.add("ok"); } catch (_) {} } if (channel) { channel.onmessage = (ev) => { if (ev.data && ev.data.type === "STATE_SYNC" && ev.data.payload) { const incoming = ev.data.payload; state.partnerSubmissions = incoming.partnerSubmissions || state.partnerSubmissions; state.reviews = incoming.reviews || state.reviews; persistState(false); renderPartnerSection(); } }; } function getCurrentProject() { return state.projects.find(p => p.id === state.activeProjectId) || state.projects[0]; } function getFilePath(project, file) { const parts = []; let currFolderId = file.folderId; const guard = new Set(); while (currFolderId && !guard.has(currFolderId)) { guard.add(currFolderId); const folder = project.folders.find(f => f.id === currFolderId); if (!folder) break; parts.unshift(folder.name); currFolderId = folder.parentId; } parts.push(file.name); return parts.join("/"); } function getFolderPath(project, folderId) { const parts = []; let currId = folderId; const guard = new Set(); while (currId && !guard.has(currId)) { guard.add(currId); const folder = project.folders.find(f => f.id === currId); if (!folder) break; parts.unshift(folder.name); currId = folder.parentId; } return parts.join("/"); } function applyTheme() { const { preset, accent, accent2, gradSpeed, gradEnabled } = state.theme; document.body.setAttribute("data-theme", preset || "midnight"); document.body.style.setProperty("--accent", accent || "#38bdf8"); document.body.style.setProperty("--accent-2", accent2 || "#818cf8"); document.body.style.setProperty("--grad-speed", `gradSpeed||14s`);document.body.classList.toggle("gradient-animated",Boolean(gradEnabled));els.customAccentInput.value=accent||"#38bdf8";els.customAccent2Input.value=accent2||"#818cf8";els.gradSpeedRange.value=String(gradSpeed||14);els.gradSpeedLabel.textContent=`{gradSpeed || 14}s`; els.gradToggleCheckbox.checked = Boolean(gradEnabled); } function updateRoomUI() { const roomLabel = state.session.hasConfiguredRoom ? state.session.roomKey : "не выбрана"; els.bottomUserRoomText.textContent = `${state.session.user} • Комната: ${roomLabel}`; if (!state.session.firebaseUrl) { els.syncStatusPill.textContent = state.session.hasConfiguredRoom ? state.session.roomKey : "Локально"; els.syncStatusPill.classList.remove("ok"); } } function switchTab(tabName) { document.querySelectorAll(".nav-tab").forEach(btn => { const active = btn.dataset.tab === tabName; btn.classList.toggle("active", active); btn.setAttribute("aria-selected", String(active)); }); document.querySelectorAll(".view-panel").forEach(panel => { panel.classList.toggle("active", panel.id === `panel-${tabName}`); }); els.mainArea.scrollTop = 0; if (tabName === "preview") { buildPreview(); } else if (tabName === "partner") { renderPartnerSection(); } else if (tabName === "apk") { renderApkSection(); } } document.querySelectorAll(".nav-tab").forEach(btn => { btn.addEventListener("click", () => switchTab(btn.dataset.tab)); }); function getFocusable(container) { return Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')) .filter(el => !el.disabled && el.offsetParent !== null); } function openModal(modalId) { const modal = document.getElementById(modalId); if (!modal) return; lastFocusedElement = document.activeElement; modal.classList.add("open"); activeModalId = modalId; const focusables = getFocusable(modal); if (focusables.length) focusables[0].focus(); } function closeModal(modalId) { const targetId = modalId || activeModalId; if (!targetId) return; const modal = document.getElementById(targetId); if (modal) modal.classList.remove("open"); if (activeModalId === targetId) activeModalId = null; if (lastFocusedElement && typeof lastFocusedElement.focus === "function") { lastFocusedElement.focus(); } } document.querySelectorAll("[data-close-modal]").forEach(btn => { btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)); }); document.querySelectorAll(".modal-backdrop").forEach(backdrop => { backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); }); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (els.previewStage.classList.contains("fullscreen-mode")) { els.previewStage.classList.remove("fullscreen-mode"); return; } if (els.partnerStage.classList.contains("fullscreen-mode")) { els.partnerStage.classList.remove("fullscreen-mode"); return; } if (activeModalId) { e.preventDefault(); closeModal(activeModalId); } return; } if (e.key === "Tab" && activeModalId) { const modal = document.getElementById(activeModalId); const focusables = getFocusable(modal); if (!focusables.length) return; const first = focusables[0]; const last = focusables[focusables.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } }); let draftUser = state.session.user; let draftRoomMode = "create"; function syncRoomModalControls() { els.pickUser1Btn.classList.toggle("btn-primary", draftUser === "Пользователь 1"); els.pickUser2Btn.classList.toggle("btn-primary", draftUser === "Пользователь 2"); els.modeCreateRoomBtn.classList.toggle("btn-primary", draftRoomMode === "create"); els.modeJoinRoomBtn.classList.toggle("btn-primary", draftRoomMode === "join"); els.createRoomBox.style.display = draftRoomMode === "create" ? "block" : "none"; els.joinRoomBox.style.display = draftRoomMode === "join" ? "block" : "none"; } function openRoomModal() { draftUser = state.session.user; els.generatedRoomKeyInput.value = state.session.roomKey || generateRoomKey(); els.joinRoomKeyInput.value = state.session.roomKey || ""; els.firebaseDbUrlInput.value = state.session.firebaseUrl || ""; syncRoomModalControls(); openModal("roomModal"); } els.openRoomBtn.addEventListener("click", openRoomModal); els.bottomRoomStrip.addEventListener("click", openRoomModal); els.pickUser1Btn.addEventListener("click", () => { draftUser = "Пользователь 1"; syncRoomModalControls(); }); els.pickUser2Btn.addEventListener("click", () => { draftUser = "Пользователь 2"; syncRoomModalControls(); }); els.modeCreateRoomBtn.addEventListener("click", () => { draftRoomMode = "create"; if (!els.generatedRoomKeyInput.value) els.generatedRoomKeyInput.value = generateRoomKey(); syncRoomModalControls(); }); els.modeJoinRoomBtn.addEventListener("click", () => { draftRoomMode = "join"; syncRoomModalControls(); }); els.regenerateKeyBtn.addEventListener("click", () => { els.generatedRoomKeyInput.value = generateRoomKey(); }); els.applyRoomSettingsBtn.addEventListener("click", () => { const chosenKey = draftRoomMode === "create" ? els.generatedRoomKeyInput.value.trim() : els.joinRoomKeyInput.value.trim().toUpperCase(); if (!chosenKey) { showToast("Укажите ключ комнаты"); return; } state.session.user = draftUser; state.session.roomKey = chosenKey; state.session.firebaseUrl = els.firebaseDbUrlInput.value.trim(); state.session.hasConfiguredRoom = true; persistState(true); updateRoomUI(); renderPartnerSection(); closeModal("roomModal"); showToast(`Профиль: ${draftUser}, комната ${chosenKey}`); if (state.session.firebaseUrl) { pullFromFirebase(); } }); els.openThemeBtn.addEventListener("click", () => { applyTheme(); openModal("themeModal"); }); document.querySelectorAll("[data-theme-choice]").forEach(btn => { btn.addEventListener("click", () => { const preset = btn.dataset.themeChoice; const paletteMap = { midnight: ["#38bdf8", "#818cf8"], obsidian: ["#a78bfa", "#ec4899"], emerald: ["#34d399", "#2dd4bf"], aurora: ["#22d3ee", "#c084fc"], sunset: ["#fb7185", "#fbbf24"] }; state.theme.preset = preset; if (paletteMap[preset]) { state.theme.accent = paletteMap[preset][0]; state.theme.accent2 = paletteMap[preset][1]; } applyTheme(); persistState(false); }); }); els.customAccentInput.addEventListener("input", () => { state.theme.accent = els.customAccentInput.value; applyTheme(); persistState(false); }); els.customAccent2Input.addE
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .project-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .project-chip-select {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .project-chip-select {
+        flex-basis: 100%;
+      }
+      .project-bar .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    .tree-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .tree-search-input {
+      flex: 1 1 200px;
+      max-width: 100%;
+    }
+
+    .tree-root-box {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-base) 78%, transparent);
+      padding: 8px;
+      overflow-x: hidden;
+    }
+
+    .tree-root-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      min-width: 0;
+    }
+
+    .tree-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .tree-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .tree-node:hover {
+      background: var(--bg-hover);
+    }
+
+    .tree-node.active-file {
+      background: color-mix(in srgb, var(--accent) 18%, var(--bg-surface));
+      border-left: 3px solid var(--accent);
+    }
+
+    .tree-node-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-children {
+      list-style: none;
+      margin: 2px 0 4px 12px;
+      padding-left: 8px;
+      border-left: 1px dashed var(--border);
+      min-width: 0;
+    }
+
+    .tree-children.collapsed {
+      display: none;
+    }
+
+    .editor-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .code-textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 300px;
+      height: calc(100dvh - 300px);
+      resize: vertical;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #070a10;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      tab-size: 2;
+    }
+
+    .code-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+      min-height: 320px;
+      height: calc(100dvh - 280px);
+    }
+
+    .preview-stage.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      height: 100dvh;
+      width: 100vw;
+      border-radius: 0;
+      border: none;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    .fs-exit-btn {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 65;
+    }
+
+    .preview-stage.fullscreen-mode .fs-exit-btn {
+      display: inline-flex;
+    }
+
+    .alert-box {
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      line-height: 1.4;
+      border: 1px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .alert-error {
+      background: color-mix(in srgb, var(--danger) 15%, transparent);
+      border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+      color: #fecdd3;
+    }
+
+    .alert-info {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--text-primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      background: var(--bg-surface);
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .review-project {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 100vw;
+      background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .room-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: color-mix(in srgb, var(--bg-base) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .room-strip span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .room-strip span:last-child {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 2px;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-tab span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      width: min(92vw, 420px);
+    }
+
+    .toast {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="gradient-animated" data-theme="midnight">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title" id="headerTitle">CodeRoom Studio</span>
+        <span class="sync-pill" id="syncStatusPill">Локально</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="openRoomBtn" title="Комната и пользователь" aria-label="Комната и пользователь">⚡</button>
+        <button type="button" class="icon-btn" id="openThemeBtn" title="Темы и оформление" aria-label="Темы и оформление">🎨</button>
+      </div>
+    </header>
+
+    <main class="main-area" id="mainArea">
+      <section class="view-panel active" id="panel-files" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Мои проекты</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="createProjectBtn">+ Новый</button>
+          </div>
+          <div class="project-bar">
+            <select class="select project-chip-select" id="projectSelect" aria-label="Выбор проекта"></select>
+            <button type="button" class="btn btn-sm" id="renameProjectBtn">Переименовать</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteProjectBtn">Удалить</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Файлы и дерево проекта</h2>
+            <div class="row-flex">
+              <button type="button" class="btn btn-sm" id="openNewFolderBtn">+ Папка</button>
+              <button type="button" class="btn btn-sm" id="openNewFileBtn">+ Файл</button>
+              <button type="button" class="btn btn-sm" id="uploadFilesBtn">Загрузить</button>
+              <input type="file" id="fileUploadInput" multiple hidden />
+            </div>
+          </div>
+
+          <div class="tree-toolbar">
+            <input type="search" class="input tree-search-input" id="fileSearchInput" placeholder="Поиск по файлам и папкам..." />
+            <div class="row-flex">
+              <button type="button" class="btn btn-sm" id="expandAllBtn" title="Раскрыть все папки">Развернуть</button>
+              <button type="button" class="btn btn-sm" id="collapseAllBtn" title="Свернуть все папки">Свернуть</button>
+            </div>
+          </div>
+
+          <div class="tree-root-box">
+            <div class="tree-root-header">
+              <span id="treeRootLabel">📁 Корень проекта</span>
+              <span id="treeStats" style="font-size:0.74rem;color:var(--text-secondary);font-weight:400;"></span>
+            </div>
+            <ul class="tree-list" id="fileTreeContainer"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Экспорт прое
